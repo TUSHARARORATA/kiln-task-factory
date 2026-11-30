@@ -1,0 +1,52 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..ee00055 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1078,6 +1078,9 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     :param path_type: Convert the incoming path value to this type. If
+         ``None``, keep Python's default, which is ``str``. Useful to
+         convert to :class:`pathlib.Path`.
++    :param max_size: Reject a regular file larger than this many bytes.
++        ``None`` (the default) means no limit. Directories are not
++        checked.
+ 
+     .. versionchanged:: 8.5.1
+         Reveal the actual type of the value as converted from raw input.
+@@ -1115,6 +1118,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        max_size: int | None = None,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1125,6 +1129,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         self.resolve_path = resolve_path
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
++        self.max_size = max_size
+ 
+         if self.file_okay and not self.dir_okay:
+             self.name = _("file")
+@@ -1230,6 +1235,21 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                     ctx,
+                 )
+ 
++            if (
++                self.max_size is not None
++                and stat.S_ISREG(st.st_mode)
++                and st.st_size > self.max_size
++            ):
++                self.fail(
++                    _("{name} {filename!r} is larger than {size} bytes.").format(
++                        name=self.name.title(),
++                        filename=format_filename(value),
++                        size=self.max_size,
++                    ),
++                    param,
++                    ctx,
++                )
++
+         return self.coerce_path_result(rv)
+ 
+     def shell_complete(

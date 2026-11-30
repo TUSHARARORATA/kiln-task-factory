@@ -1,0 +1,11 @@
+[
+  "tests/test_path_max_size.py::test_cli_option_accepts_file_within_limit",
+  "tests/test_path_max_size.py::test_cli_option_rejects_oversized_file_with_usage_error",
+  "tests/test_path_max_size.py::test_directories_are_not_size_checked",
+  "tests/test_path_max_size.py::test_file_exactly_at_limit_is_accepted",
+  "tests/test_path_max_size.py::test_file_one_byte_over_limit_is_rejected",
+  "tests/test_path_max_size.py::test_file_under_limit_is_accepted",
+  "tests/test_path_max_size.py::test_limit_is_checked_on_the_resolved_size_not_the_name",
+  "tests/test_path_max_size.py::test_max_size_does_not_hide_missing_file_error",
+  "tests/test_path_max_size.py::test_zero_limit_accepts_empty_file_and_rejects_any_content"
+]
