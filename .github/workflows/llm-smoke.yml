@@ -24,7 +24,7 @@ jobs:
             -H "x-goog-api-key: $GEMINI_API_KEY" \
             -H 'Content-Type: application/json' \
             -d "$BODY" \
-            "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent")
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent")
           echo "HTTP status: $HTTP"
           python3 -c "import json;d=json.load(open('/tmp/resp.json'));print(d['candidates'][0]['content']['parts'][0]['text'][:200]) if 'candidates' in d else print('error:', d.get('error',{}).get('message','unknown')[:300])"
           test "$HTTP" = "200"
