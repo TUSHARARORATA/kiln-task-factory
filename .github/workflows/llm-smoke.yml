@@ -1,0 +1,30 @@
+# One tiny Gemini call, to confirm the GEMINI_API_KEY secret works.
+# Logs only the HTTP status and the first part of the reply. The key is sent in a header
+# and is never printed.
+name: llm-smoke
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Call Gemini once
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          test -n "$GEMINI_API_KEY" || { echo "GEMINI_API_KEY secret is missing"; exit 1; }
+          BODY='{"contents":[{"parts":[{"text":"Reply with exactly the word: pong"}]}]}'
+          HTTP=$(curl -sS -o /tmp/resp.json -w '%{http_code}' \
+            -H "x-goog-api-key: $GEMINI_API_KEY" \
+            -H 'Content-Type: application/json' \
+            -d "$BODY" \
+            "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent")
+          echo "HTTP status: $HTTP"
+          python3 -c "import json;d=json.load(open('/tmp/resp.json'));print(d['candidates'][0]['content']['parts'][0]['text'][:200]) if 'candidates' in d else print('error:', d.get('error',{}).get('message','unknown')[:300])"
+          test "$HTTP" = "200"
