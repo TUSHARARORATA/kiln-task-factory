@@ -1,0 +1,47 @@
+# Clean-room check on a GitHub-hosted runner.
+# 1. Installs Harbor 0.25.x (the version the hackathon requires).
+# 2. Clones pallets/click and checks out the pinned base commit in BASE_COMMIT.
+# 3. Confirms the checkout is exactly that commit.
+# 4. Runs click's own test suite there. It must pass before any task is built.
+name: baseline
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  baseline:
+    # Pinned runner (not ubuntu-latest) so the Docker version never changes under us.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Harbor 0.25.x
+        run: |
+          python -m pip install --upgrade pip
+          pip install "harbor==0.25.*"
+          harbor --version
+
+      - name: Check out click at the pinned base commit
+        run: |
+          BASE="$(cat BASE_COMMIT | tr -d '[:space:]')"
+          git clone --quiet https://github.com/pallets/click.git click
+          cd click
+          git checkout --quiet --detach "$BASE"
+          test "$(git rev-parse HEAD)" = "$BASE" && echo "pinned: $BASE"
+
+      - name: Run click's test suite at the base commit
+        run: |
+          cd click
+          python -m pip install -e . pytest
+          pytest -q
