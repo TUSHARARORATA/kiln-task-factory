@@ -1,0 +1,27 @@
+name: diag
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          git clone --quiet https://github.com/pallets/click.git click
+          git -C click checkout --quiet "$(cat BASE_COMMIT)"
+          pip install --quiet pytest==9.2.0
+          python - <<'EOF'
+          import sys, pathlib, tempfile
+          sys.path.insert(0, ".")
+          from kiln import repo
+          b = pathlib.Path(tempfile.mkdtemp())
+          repo.export_commit(pathlib.Path("click"), open("BASE_COMMIT").read().strip(), b)
+          r = repo.run_pytest(b, ["tests"])
+          print("exit", r.exit_code, "passed", len(r.ids("PASSED")), "failed", len(r.ids("FAILED")), "error", len(r.ids("ERROR")))
+          print(r.output[-3500:])
+          EOF
