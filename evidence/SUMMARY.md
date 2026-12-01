@@ -2,7 +2,7 @@
 
 - base commit: `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (click 8.5.1)
 - upstream commit used by the novelty gate: `08b803cf32ceb2ae6a772c62d5da42757a897d44`
-- existing tests used as regression set: 2433
+- existing tests used as regression set: 2434
 - tasks shipped: **5 / 5**, ideas proposed: 0, ideas rejected: 0
 - authoring of the shipped tasks: pre-written drafts (Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01))
 - student (difficulty calibration) model: `gemini-3.5-flash-lite`

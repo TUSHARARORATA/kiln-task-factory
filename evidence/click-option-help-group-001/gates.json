@@ -149,7 +149,7 @@
  },
  "regression": {
   "broken": 0,
-  "existing_tests_checked": 2433
+  "existing_tests_checked": 2434
  },
  "repeat": {
   "identical": true,
