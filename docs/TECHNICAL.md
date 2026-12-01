@@ -13,7 +13,7 @@ evidence.
 
 ```
 click @ base commit
-   │  export + run click's own suite twice  → regression set (2433 stable tests)
+   │  export + run click's own suite twice  → regression set (2434 stable tests)
    ▼
 candidate task  ← (a) pre-written draft from drafts/    (b) model-authored (Gemini): ideas.py + author.py + repair loop
    │  one text file: instruction + reference edits + new tests
@@ -36,7 +36,7 @@ CI (validate-tasks.yml)              official Harbor nop = 0.0 and oracle = 1.0 
 | G1 patch | edits apply exactly (SEARCH text occurs once), only under `src/click/`, ≤ 220 added lines | solution must be a clean, reviewable patch that cannot touch tests |
 | G2 nop | with no solution: feature tests **fail**, guard tests **pass** | proves the tests test the new behaviour and the guards protect old behaviour |
 | G3 oracle | with the reference patch: every feature and guard test passes (≥ 6 feature, ≥ 2 guard) | proves the task is solvable |
-| G4 regression | the full existing click suite (2433 tests that pass on the base commit, run twice) still passes | any regression gives reward 0 |
+| G4 regression | the full existing click suite (2434 tests that pass on the base commit, run twice) still passes | any regression gives reward 0 |
 | G5 novelty | the feature tests must **fail on the newest upstream click** (`08b803cf32ce`); rejected if ≥ 50 % pass | the feature must not already exist upstream |
 | G6 spec | every new public name is named in the instruction; no solution lines copied verbatim (exact error-message strings are allowed because they are part of the contract); 100–700 words; points at `src/click` | the task must be solvable from the text and must not leak the patch |
 | G7 mutation | AST mutants (comparison swaps, and/or, negation removal, constant ±1, return None, statement deletion) are planted in **only the changed lines** of the reference solution; ≥ 60 % must be killed by the tests, ≥ 6 valid mutants | proves the tests would catch a wrong implementation |

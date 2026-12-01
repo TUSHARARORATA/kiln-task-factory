@@ -7,6 +7,8 @@ task; **only deterministic checks decide whether it ships**, and every shipped t
 Target repository: [pallets/click](https://github.com/pallets/click) at the 8.5.1 release,
 base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (also in `BASE_COMMIT`).
 
+**Links:** [walkthrough video + solution deck (release v1.0)](https://github.com/TUSHARARORATA/kiln-task-factory/releases/tag/v1.0) · [technical explanation](docs/TECHNICAL.md) · CI: `validate-tasks` workflow (Harbor nop/oracle for all five tasks, offline replay) is green.
+
 ## The five tasks (`tasks/`)
 
 | Task | Feature | Feature / guard tests | Mutants killed | Student (Gemini lite) solve rate | Difficulty |
@@ -18,7 +20,7 @@ base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (also in `BASE_COMMIT`).
 | `click-prompt-max-attempts-001` | `click.prompt(max_attempts=...)` | 14 / 4 | 19/19 | 0/3 | hard |
 
 Every task: **nop = 0.0**, **oracle = 1.0** (official Harbor runs, see the `validate-tasks` workflow), identical
-across 3 repeats, no regressions in click's 2433 existing tests, tests fail on the newest upstream click (the feature
+across 3 repeats, no regressions in click's 2434 existing tests, tests fail on the newest upstream click (the feature
 does not already exist), mutation score at least 60 %. Details: [`docs/TECHNICAL.md`](docs/TECHNICAL.md) and
 `evidence/`.
 
