@@ -100,4 +100,5 @@ jobs:
           name: replay-evidence
           path: |
             /tmp/replay/evidence
+            /tmp/replay/tasks
             evidence/verify.json
