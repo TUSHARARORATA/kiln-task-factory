@@ -1,0 +1,204 @@
+{
+ "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+ "upstream": {
+  "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ },
+ "regression_tests": 2433,
+ "tasks_shipped": 5,
+ "tasks_requested": 5,
+ "ideas_proposed": 0,
+ "rejected": [],
+ "tasks": [
+  {
+   "name": "click-choice-prefix-match-001",
+   "idea": {
+    "slug": "choice-prefix-match",
+    "title": "Accept unambiguous abbreviations for click.Choice values",
+    "area": "types",
+    "symbols": [
+     "click.Choice"
+    ],
+    "behaviour": "Choice gets a prefix_match keyword. A value that is an unambiguous prefix of exactly one choice converts to it; ambiguous prefixes fail with an exact message; exact matches always win.",
+    "rules": [
+     "prefix_match must be a bool, TypeError otherwise",
+     "exact match wins over prefix",
+     "ambiguity message lists normalized matches in choice order",
+     "empty value never prefix-matches",
+     "works with case_sensitive, token_normalize_func, ints and enums"
+    ]
+   },
+   "touched": [
+    "types.py:Choice.__init__",
+    "types.py:Choice.convert"
+   ],
+   "f2p": 15,
+   "guards": 4,
+   "mutation": 1.0,
+   "killed": "18/18",
+   "solve_rate": "2/3",
+   "difficulty": "medium",
+   "hardened": false,
+   "source": "Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01), verified by Kiln gates",
+   "patch_lines": 38,
+   "authoring_rounds": 1
+  },
+  {
+   "name": "click-group-default-command-001",
+   "idea": {
+    "slug": "group-default-command",
+    "title": "Let a click.Group run a default subcommand when none is given",
+    "area": "core",
+    "symbols": [
+     "click.Group"
+    ],
+    "behaviour": "Group gets a default_command keyword. With no subcommand, or with a first argument that is not a registered command, the default command runs and receives all remaining arguments.",
+    "rules": [
+     "validation order: non-empty str, then chain, then invoke_without_command",
+     "registered commands win over the default",
+     "option-like tokens keep the existing error",
+     "no_args_is_help defaults to False when a default command is set",
+     "unregistered default raises a usage error with an exact message"
+    ]
+   },
+   "touched": [
+    "core.py:Group.__init__",
+    "core.py:Group.invoke",
+    "core.py:Group.resolve_command"
+   ],
+   "f2p": 18,
+   "guards": 5,
+   "mutation": 0.967,
+   "killed": "29/30",
+   "solve_rate": "2/3",
+   "difficulty": "medium",
+   "hardened": false,
+   "source": "Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01), verified by Kiln gates",
+   "patch_lines": 44,
+   "authoring_rounds": 1
+  },
+  {
+   "name": "click-int-range-step-001",
+   "idea": {
+    "slug": "int-range-step",
+    "title": "Add a step option to click.IntRange so values must lie on a grid",
+    "area": "types",
+    "symbols": [
+     "click.IntRange"
+    ],
+    "behaviour": "IntRange gets a step keyword argument. Accepted values must lie on the grid base + n*step where base is min (or 0), with exact error messages, TypeError validation of step, and no combination with clamp.",
+    "rules": [
+     "step must be a positive int (bool rejected), TypeError otherwise",
+     "step cannot be combined with clamp",
+     "grid is anchored at min, even when min_open",
+     "range error wins over step error",
+     "two exact error messages depending on whether base is 0"
+    ]
+   },
+   "touched": [
+    "types.py:IntRange.__init__",
+    "types.py:IntRange.convert"
+   ],
+   "f2p": 12,
+   "guards": 4,
+   "mutation": 1.0,
+   "killed": "30/30",
+   "solve_rate": "3/3",
+   "difficulty": "easy",
+   "hardened": false,
+   "source": "Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01), verified by Kiln gates",
+   "patch_lines": 46,
+   "authoring_rounds": 1
+  },
+  {
+   "name": "click-option-help-group-001",
+   "idea": {
+    "slug": "option-help-group",
+    "title": "Group options into titled help sections with help_group",
+    "area": "core",
+    "symbols": [
+     "click.Option",
+     "Command.format_options"
+    ],
+    "behaviour": "Option gets a help_group keyword. Command.format_options renders ungrouped options under Options first, then one titled section per distinct group in order of first appearance.",
+    "rules": [
+     "TypeError for non-str, ValueError for blank strings",
+     "groups ordered by first appearance",
+     "hidden options and empty groups produce no output",
+     "to_info_dict unchanged"
+    ]
+   },
+   "touched": [
+    "core.py:Command.format_options",
+    "core.py:Option.__init__"
+   ],
+   "f2p": 12,
+   "guards": 4,
+   "mutation": 1.0,
+   "killed": "15/15",
+   "solve_rate": "2/3",
+   "difficulty": "medium",
+   "hardened": false,
+   "source": "Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01), verified by Kiln gates",
+   "patch_lines": 24,
+   "authoring_rounds": 1
+  },
+  {
+   "name": "click-prompt-max-attempts-001",
+   "idea": {
+    "slug": "prompt-max-attempts",
+    "title": "Limit how many invalid answers click.prompt accepts",
+    "area": "termui",
+    "symbols": [
+     "click.prompt"
+    ],
+    "behaviour": "click.prompt gets a max_attempts keyword. Rejected values, confirmation mismatches and empty answers without a default count as failed attempts; after the limit it raises a UsageError.",
+    "rules": [
+     "max_attempts must be a positive int, ValueError otherwise, raised before any I/O",
+     "failures share one counter across kinds",
+     "empty answer with a default is never a failure",
+     "last error line is still printed before raising"
+    ]
+   },
+   "touched": [
+    "termui.py:prompt",
+    "termui.py:prompt._register_failure"
+   ],
+   "f2p": 14,
+   "guards": 4,
+   "mutation": 1.0,
+   "killed": "19/19",
+   "solve_rate": "0/3",
+   "difficulty": "hard",
+   "hardened": false,
+   "source": "Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01), verified by Kiln gates",
+   "patch_lines": 30,
+   "authoring_rounds": 1
+  }
+ ],
+ "models": {
+  "author": "gemini-3-flash-preview",
+  "student": "gemini-3.5-flash-lite"
+ },
+ "token_usage": {
+  "gemini-3-flash-preview": {
+   "calls": 19,
+   "prompt_tokens": 479546,
+   "output_tokens": 49379,
+   "thought_tokens": 311
+  },
+  "gemini-3.5-flash-lite": {
+   "calls": 67,
+   "prompt_tokens": 2068683,
+   "output_tokens": 121309,
+   "thought_tokens": 228343
+  },
+  "gemini-3.5-flash": {
+   "calls": 1,
+   "prompt_tokens": 51108,
+   "output_tokens": 2112,
+   "thought_tokens": 10469
+  }
+ },
+ "wall_seconds": 404,
+ "stopped_early": null
+}

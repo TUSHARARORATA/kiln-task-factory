@@ -1,0 +1,19 @@
+{
+  "author": "Claude (Anthropic), written interactively in the Cursor IDE",
+  "date": "2026-12-01",
+  "note": "Pre-written draft. Idea, reference edits and tests were written by an AI coding agent while the Gemini free-tier daily quota was exhausted. Kiln treats it exactly like a model answer: it must pass every gate (nop, oracle, regression, novelty, spec, mutation, repeat runs) before it becomes a task.",
+  "idea": {
+    "slug": "group-default-command",
+    "title": "Let a click.Group run a default subcommand when none is given",
+    "area": "core",
+    "symbols": ["click.Group"],
+    "behaviour": "Group gets a default_command keyword. With no subcommand, or with a first argument that is not a registered command, the default command runs and receives all remaining arguments.",
+    "rules": [
+      "validation order: non-empty str, then chain, then invoke_without_command",
+      "registered commands win over the default",
+      "option-like tokens keep the existing error",
+      "no_args_is_help defaults to False when a default command is set",
+      "unregistered default raises a usage error with an exact message"
+    ]
+  }
+}

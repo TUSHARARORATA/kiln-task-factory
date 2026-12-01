@@ -1,0 +1,188 @@
+{
+ "mutation": {
+  "invalid_mutants": 0,
+  "killed": 18,
+  "mutants": [
+   {
+    "detail": "True->False",
+    "file": "src/click/types.py",
+    "index": 1319,
+    "kind": "constant",
+    "line": 381,
+    "status": "killed"
+   },
+   {
+    "detail": "False->True",
+    "file": "src/click/types.py",
+    "index": 1320,
+    "kind": "constant",
+    "line": 382,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/types.py",
+    "index": 533,
+    "kind": "if",
+    "line": 384,
+    "status": "killed"
+   },
+   {
+    "detail": "remove 'not'",
+    "file": "src/click/types.py",
+    "index": 1321,
+    "kind": "not",
+    "line": 384,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Raise statement",
+    "file": "src/click/types.py",
+    "index": 1322,
+    "kind": "delete",
+    "line": 385,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Assign statement",
+    "file": "src/click/types.py",
+    "index": 536,
+    "kind": "delete",
+    "line": 389,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/types.py",
+    "index": 566,
+    "kind": "if",
+    "line": 484,
+    "status": "killed"
+   },
+   {
+    "detail": "and<->or",
+    "file": "src/click/types.py",
+    "index": 1384,
+    "kind": "boolop",
+    "line": 484,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Assign statement",
+    "file": "src/click/types.py",
+    "index": 1385,
+    "kind": "delete",
+    "line": 485,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/types.py",
+    "index": 1386,
+    "kind": "if",
+    "line": 491,
+    "status": "killed"
+   },
+   {
+    "detail": "Eq->NotEq (op 0)",
+    "file": "src/click/types.py",
+    "index": 2445,
+    "kind": "compare",
+    "line": 491,
+    "status": "killed"
+   },
+   {
+    "detail": "1->2",
+    "file": "src/click/types.py",
+    "index": 3441,
+    "kind": "constant",
+    "line": 491,
+    "status": "killed"
+   },
+   {
+    "detail": "return None",
+    "file": "src/click/types.py",
+    "index": 2446,
+    "kind": "return",
+    "line": 492,
+    "status": "killed"
+   },
+   {
+    "detail": "0->1",
+    "file": "src/click/types.py",
+    "index": 4293,
+    "kind": "constant",
+    "line": 492,
+    "status": "killed"
+   },
+   {
+    "detail": "0->1",
+    "file": "src/click/types.py",
+    "index": 4893,
+    "kind": "constant",
+    "line": 492,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/types.py",
+    "index": 1387,
+    "kind": "if",
+    "line": 494,
+    "status": "killed"
+   },
+   {
+    "detail": "remove expression statement",
+    "file": "src/click/types.py",
+    "index": 2448,
+    "kind": "delete",
+    "line": 495,
+    "status": "killed"
+   },
+   {
+    "detail": "remove expression statement",
+    "file": "src/click/types.py",
+    "index": 567,
+    "kind": "delete",
+    "line": 504,
+    "status": "killed"
+   }
+  ],
+  "score": 1.0,
+  "survived": 0
+ },
+ "nop": {
+  "feature_tests_failing": 15,
+  "guards_passing": 4,
+  "reward": 0.0
+ },
+ "novelty": {
+  "feature_tests_passing_on_upstream_main": 0,
+  "of": 15
+ },
+ "oracle": {
+  "feature_tests_passing": 15,
+  "guards_passing": 4,
+  "reward": 1.0
+ },
+ "patch": {
+  "added_lines": 38,
+  "files": [
+   "src/click/types.py"
+  ]
+ },
+ "regression": {
+  "broken": 0,
+  "existing_tests_checked": 2433
+ },
+ "repeat": {
+  "identical": true,
+  "runs": 3
+ },
+ "spec": {
+  "new_public_names": [
+   "prefix_match"
+  ],
+  "problems": ""
+ }
+}

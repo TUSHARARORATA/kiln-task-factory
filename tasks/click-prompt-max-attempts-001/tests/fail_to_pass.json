@@ -1,0 +1,16 @@
+[
+ "tests/test_kiln_prompt_max_attempts.py::test_confirmation_mismatch_counts_as_failed_attempt",
+ "tests/test_kiln_prompt_max_attempts.py::test_confirmation_success_within_limit",
+ "tests/test_kiln_prompt_max_attempts.py::test_empty_answer_with_default_is_never_a_failed_attempt",
+ "tests/test_kiln_prompt_max_attempts.py::test_empty_answers_without_default_count_as_failed_attempts",
+ "tests/test_kiln_prompt_max_attempts.py::test_invalid_max_attempts_values_raise_value_error_immediately",
+ "tests/test_kiln_prompt_max_attempts.py::test_last_error_line_is_printed_and_no_more_input_is_read",
+ "tests/test_kiln_prompt_max_attempts.py::test_limit_reached_raises_usage_error",
+ "tests/test_kiln_prompt_max_attempts.py::test_max_attempts_is_the_last_parameter_and_defaults_to_none",
+ "tests/test_kiln_prompt_max_attempts.py::test_max_attempts_one_allows_a_valid_first_answer",
+ "tests/test_kiln_prompt_max_attempts.py::test_max_attempts_one_fails_on_first_rejected_value",
+ "tests/test_kiln_prompt_max_attempts.py::test_none_means_unlimited",
+ "tests/test_kiln_prompt_max_attempts.py::test_one_empty_answer_without_default_is_survivable",
+ "tests/test_kiln_prompt_max_attempts.py::test_valid_answer_before_the_limit_succeeds",
+ "tests/test_kiln_prompt_max_attempts.py::test_validation_failures_and_mismatches_share_one_counter"
+]

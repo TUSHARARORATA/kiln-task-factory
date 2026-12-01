@@ -1,0 +1,14 @@
+[
+ "tests/test_kiln_int_range_step.py::test_command_line_reports_step_error_with_exit_code_2",
+ "tests/test_kiln_int_range_step.py::test_grid_is_anchored_at_min",
+ "tests/test_kiln_int_range_step.py::test_grid_stays_anchored_at_min_when_min_is_open",
+ "tests/test_kiln_int_range_step.py::test_invalid_step_values_raise_type_error",
+ "tests/test_kiln_int_range_step.py::test_min_zero_uses_the_multiple_message",
+ "tests/test_kiln_int_range_step.py::test_negative_base_and_negative_grid_points",
+ "tests/test_kiln_int_range_step.py::test_range_error_wins_over_step_error",
+ "tests/test_kiln_int_range_step.py::test_step_accepts_multiples_of_step",
+ "tests/test_kiln_int_range_step.py::test_step_attribute_and_default",
+ "tests/test_kiln_int_range_step.py::test_step_cannot_be_combined_with_clamp",
+ "tests/test_kiln_int_range_step.py::test_step_one_accepts_every_integer_in_range",
+ "tests/test_kiln_int_range_step.py::test_step_rejects_values_off_the_grid_with_multiple_message"
+]

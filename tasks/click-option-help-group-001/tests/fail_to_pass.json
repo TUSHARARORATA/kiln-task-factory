@@ -1,0 +1,14 @@
+[
+ "tests/test_kiln_option_help_group.py::test_arguments_are_never_listed_in_sections",
+ "tests/test_kiln_option_help_group.py::test_blank_help_group_raises_value_error",
+ "tests/test_kiln_option_help_group.py::test_group_command_keeps_commands_section_after_option_sections",
+ "tests/test_kiln_option_help_group.py::test_group_title_is_used_exactly_as_given",
+ "tests/test_kiln_option_help_group.py::test_grouped_options_get_their_own_titled_sections",
+ "tests/test_kiln_option_help_group.py::test_help_group_attribute_defaults_to_none_and_is_stored",
+ "tests/test_kiln_option_help_group.py::test_hidden_options_are_not_listed_and_empty_groups_vanish",
+ "tests/test_kiln_option_help_group.py::test_info_dict_does_not_expose_help_group",
+ "tests/test_kiln_option_help_group.py::test_non_string_help_group_raises_type_error",
+ "tests/test_kiln_option_help_group.py::test_options_section_is_written_before_all_groups",
+ "tests/test_kiln_option_help_group.py::test_sections_follow_first_appearance_of_each_group",
+ "tests/test_kiln_option_help_group.py::test_when_every_option_is_grouped_help_option_still_has_options_section"
+]

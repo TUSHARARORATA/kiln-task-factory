@@ -1,0 +1,20 @@
+[
+ "tests/test_kiln_group_default_command.py::test_default_command_receives_its_own_options",
+ "tests/test_kiln_group_default_command.py::test_default_command_rejects_chain",
+ "tests/test_kiln_group_default_command.py::test_default_command_rejects_invoke_without_command",
+ "tests/test_kiln_group_default_command.py::test_default_is_none_when_not_given",
+ "tests/test_kiln_group_default_command.py::test_default_subcommand_metavar_is_optional_form",
+ "tests/test_kiln_group_default_command.py::test_explicit_no_args_is_help_still_shows_help",
+ "tests/test_kiln_group_default_command.py::test_explicit_subcommand_metavar_is_kept",
+ "tests/test_kiln_group_default_command.py::test_group_callback_and_options_still_run_first",
+ "tests/test_kiln_group_default_command.py::test_invalid_default_command_values_raise_type_error",
+ "tests/test_kiln_group_default_command.py::test_invoked_subcommand_is_the_default_name",
+ "tests/test_kiln_group_default_command.py::test_no_args_is_help_defaults_to_false_with_default_command",
+ "tests/test_kiln_group_default_command.py::test_no_arguments_runs_the_default_command",
+ "tests/test_kiln_group_default_command.py::test_option_like_argument_keeps_existing_error",
+ "tests/test_kiln_group_default_command.py::test_registered_command_wins_over_default",
+ "tests/test_kiln_group_default_command.py::test_result_callback_receives_default_command_value",
+ "tests/test_kiln_group_default_command.py::test_token_normalize_func_applies_before_the_default",
+ "tests/test_kiln_group_default_command.py::test_unmatched_first_argument_goes_to_default_command",
+ "tests/test_kiln_group_default_command.py::test_unregistered_default_command_is_a_usage_error"
+]

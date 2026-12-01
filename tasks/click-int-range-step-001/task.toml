@@ -1,0 +1,50 @@
+schema_version = "1.4"
+# The agent's code changes. Harbor copies these into the clean verifier container at the same
+# paths before grading, so the grader uses the agent's library but the original tests.
+artifacts = ["/app/src/click"]
+
+[task]
+name = "kiln/click-int-range-step-001"
+version = "1.0.0"
+description = "Add a step option to click.IntRange so values must lie on a grid"
+keywords = ["click", "python", "feature", "types"]
+[[task.authors]]
+name = "Tushar Arora"
+
+[metadata]
+# Required by the hackathon guide. base_commit must match the BASE_COMMIT file.
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+repository = "https://github.com/pallets/click"
+license = "BSD-3-Clause"
+track = "Track 1: Coding Task Factory"
+generated_by = "kiln pipeline (all tasks pass the same automatic gates)"
+draft_source = "Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01), verified by Kiln gates"
+student_model = "gemini-3.5-flash-lite"
+variation_group = "pallets/click:types"
+difficulty = "easy"
+student_solve_rate = "3/3"
+mutation_score = 1.0
+mutants_killed = 30
+mutants_valid = 30
+hardened = false
+
+[verifier]
+timeout_sec = 900.0
+# separate: grading runs in a fresh container, so the agent cannot change the tests it is graded with.
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 900.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

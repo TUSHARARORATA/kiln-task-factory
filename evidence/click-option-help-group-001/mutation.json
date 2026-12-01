@@ -1,0 +1,128 @@
+{
+ "killed": 15,
+ "survived": 0,
+ "invalid_mutants": 0,
+ "score": 1.0,
+ "mutants": [
+  {
+   "file": "src/click/core.py",
+   "line": 1303,
+   "kind": "delete",
+   "detail": "remove Assign statement",
+   "index": 4708,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 1305,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 4709,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 1305,
+   "kind": "compare",
+   "detail": "Is->IsNot (op 0)",
+   "index": 7362,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 1306,
+   "kind": "delete",
+   "detail": "remove expression statement",
+   "index": 7363,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 1308,
+   "kind": "delete",
+   "detail": "remove expression statement",
+   "index": 7364,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 1316,
+   "kind": "delete",
+   "detail": "remove expression statement",
+   "index": 4718,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3070,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 1396,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3070,
+   "kind": "compare",
+   "detail": "IsNot->Is (op 0)",
+   "index": 3434,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3071,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 3435,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3071,
+   "kind": "not",
+   "detail": "remove 'not'",
+   "index": 5915,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3072,
+   "kind": "delete",
+   "detail": "remove Raise statement",
+   "index": 5916,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3074,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 3436,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3074,
+   "kind": "not",
+   "detail": "remove 'not'",
+   "index": 5917,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3075,
+   "kind": "delete",
+   "detail": "remove Raise statement",
+   "index": 5918,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/core.py",
+   "line": 3078,
+   "kind": "delete",
+   "detail": "remove Assign statement",
+   "index": 1397,
+   "status": "killed"
+  }
+ ]
+}

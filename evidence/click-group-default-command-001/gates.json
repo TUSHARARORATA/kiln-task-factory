@@ -1,0 +1,284 @@
+{
+ "mutation": {
+  "invalid_mutants": 0,
+  "killed": 29,
+  "mutants": [
+   {
+    "detail": "negate condition",
+    "file": "src/click/core.py",
+    "index": 1015,
+    "kind": "if",
+    "line": 1751,
+    "status": "killed"
+   },
+   {
+    "detail": "IsNot->Is (op 0)",
+    "file": "src/click/core.py",
+    "index": 2647,
+    "kind": "compare",
+    "line": 1751,
+    "status": "killed"
+   },
+   {
+    "detail": "and<->or",
+    "file": "src/click/core.py",
+    "index": 4943,
+    "kind": "boolop",
+    "line": 1752,
+    "status": "killed"
+   },
+   {
+    "detail": "remove 'not'",
+    "file": "src/click/core.py",
+    "index": 7688,
+    "kind": "not",
+    "line": 1752,
+    "status": "killed"
+   },
+   {
+    "detail": "remove 'not'",
+    "file": "src/click/core.py",
+    "index": 7689,
+    "kind": "not",
+    "line": 1752,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/core.py",
+    "index": 2649,
+    "kind": "if",
+    "line": 1755,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Raise statement",
+    "file": "src/click/core.py",
+    "index": 4946,
+    "kind": "delete",
+    "line": 1756,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/core.py",
+    "index": 2650,
+    "kind": "if",
+    "line": 1758,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Raise statement",
+    "file": "src/click/core.py",
+    "index": 4948,
+    "kind": "delete",
+    "line": 1759,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Assign statement",
+    "file": "src/click/core.py",
+    "index": 2657,
+    "kind": "delete",
+    "line": 1772,
+    "status": "killed"
+   },
+   {
+    "detail": "and<->or",
+    "file": "src/click/core.py",
+    "index": 4963,
+    "kind": "boolop",
+    "line": 1772,
+    "status": "killed"
+   },
+   {
+    "detail": "remove 'not'",
+    "file": "src/click/core.py",
+    "index": 7706,
+    "kind": "not",
+    "line": 1772,
+    "status": "killed"
+   },
+   {
+    "detail": "Is->IsNot (op 0)",
+    "file": "src/click/core.py",
+    "index": 7707,
+    "kind": "compare",
+    "line": 1772,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Assign statement",
+    "file": "src/click/core.py",
+    "index": 1021,
+    "kind": "delete",
+    "line": 1777,
+    "status": "killed"
+   },
+   {
+    "detail": "and<->or",
+    "file": "src/click/core.py",
+    "index": 7716,
+    "kind": "boolop",
+    "line": 1787,
+    "status": "killed"
+   },
+   {
+    "detail": "IsNot->Is (op 0)",
+    "file": "src/click/core.py",
+    "index": 10324,
+    "kind": "compare",
+    "line": 1787,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/core.py",
+    "index": 2867,
+    "kind": "if",
+    "line": 2054,
+    "status": "killed"
+   },
+   {
+    "detail": "Is->IsNot (op 0)",
+    "file": "src/click/core.py",
+    "index": 5238,
+    "kind": "compare",
+    "line": 2054,
+    "status": "killed"
+   },
+   {
+    "detail": "remove expression statement",
+    "file": "src/click/core.py",
+    "index": 5239,
+    "kind": "delete",
+    "line": 2055,
+    "status": "survived"
+   },
+   {
+    "detail": "remove Assign statement",
+    "file": "src/click/core.py",
+    "index": 2868,
+    "kind": "delete",
+    "line": 2057,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/core.py",
+    "index": 1125,
+    "kind": "if",
+    "line": 2127,
+    "status": "killed"
+   },
+   {
+    "detail": "and<->or",
+    "file": "src/click/core.py",
+    "index": 2897,
+    "kind": "boolop",
+    "line": 2128,
+    "status": "killed"
+   },
+   {
+    "detail": "Is->IsNot (op 0)",
+    "file": "src/click/core.py",
+    "index": 5297,
+    "kind": "compare",
+    "line": 2128,
+    "status": "killed"
+   },
+   {
+    "detail": "IsNot->Is (op 0)",
+    "file": "src/click/core.py",
+    "index": 5298,
+    "kind": "compare",
+    "line": 2129,
+    "status": "killed"
+   },
+   {
+    "detail": "remove 'not'",
+    "file": "src/click/core.py",
+    "index": 5299,
+    "kind": "not",
+    "line": 2130,
+    "status": "killed"
+   },
+   {
+    "detail": "0->1",
+    "file": "src/click/core.py",
+    "index": 10651,
+    "kind": "constant",
+    "line": 2130,
+    "status": "killed"
+   },
+   {
+    "detail": "remove Assign statement",
+    "file": "src/click/core.py",
+    "index": 2898,
+    "kind": "delete",
+    "line": 2132,
+    "status": "killed"
+   },
+   {
+    "detail": "negate condition",
+    "file": "src/click/core.py",
+    "index": 2899,
+    "kind": "if",
+    "line": 2134,
+    "status": "killed"
+   },
+   {
+    "detail": "Is->IsNot (op 0)",
+    "file": "src/click/core.py",
+    "index": 5302,
+    "kind": "compare",
+    "line": 2134,
+    "status": "killed"
+   },
+   {
+    "detail": "return None",
+    "file": "src/click/core.py",
+    "index": 2900,
+    "kind": "return",
+    "line": 2141,
+    "status": "killed"
+   }
+  ],
+  "score": 0.967,
+  "survived": 1
+ },
+ "nop": {
+  "feature_tests_failing": 18,
+  "guards_passing": 5,
+  "reward": 0.0
+ },
+ "novelty": {
+  "feature_tests_passing_on_upstream_main": 0,
+  "of": 18
+ },
+ "oracle": {
+  "feature_tests_passing": 18,
+  "guards_passing": 5,
+  "reward": 1.0
+ },
+ "patch": {
+  "added_lines": 44,
+  "files": [
+   "src/click/core.py"
+  ]
+ },
+ "regression": {
+  "broken": 0,
+  "existing_tests_checked": 2433
+ },
+ "repeat": {
+  "identical": true,
+  "runs": 3
+ },
+ "spec": {
+  "new_public_names": [
+   "default_command"
+  ],
+  "problems": ""
+ }
+}

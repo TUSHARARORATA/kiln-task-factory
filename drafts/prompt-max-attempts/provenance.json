@@ -1,0 +1,18 @@
+{
+  "author": "Claude (Anthropic), written interactively in the Cursor IDE",
+  "date": "2026-12-01",
+  "note": "Pre-written draft. Idea, reference edits and tests were written by an AI coding agent while the Gemini free-tier daily quota was exhausted. Kiln treats it exactly like a model answer: it must pass every gate (nop, oracle, regression, novelty, spec, mutation, repeat runs) before it becomes a task.",
+  "idea": {
+    "slug": "prompt-max-attempts",
+    "title": "Limit how many invalid answers click.prompt accepts",
+    "area": "termui",
+    "symbols": ["click.prompt"],
+    "behaviour": "click.prompt gets a max_attempts keyword. Rejected values, confirmation mismatches and empty answers without a default count as failed attempts; after the limit it raises a UsageError.",
+    "rules": [
+      "max_attempts must be a positive int, ValueError otherwise, raised before any I/O",
+      "failures share one counter across kinds",
+      "empty answer with a default is never a failure",
+      "last error line is still printed before raising"
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+# Clean-room validation of every generated task, on a fresh GitHub-hosted runner with Docker.
+#
+#  validate  (one job per task, official Harbor 0.25 checks from the hackathon guide)
+#     harbor lint
+#     nop    -> reward 0.0  (nothing done: feature tests fail)
+#     oracle -> reward 1.0  (reference patch applied: everything passes)
+#  replay    re-runs the WHOLE pipeline offline from the committed model-answer cache and checks that it
+#            reproduces tasks/ byte for byte, then re-runs the gates (nop/oracle x3, mutation, novelty).
+name: validate-tasks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, pathlib
+          tasks = sorted(p.name for p in pathlib.Path("tasks").iterdir() if (p / "task.toml").is_file())
+          print("matrix=" + json.dumps({"task": tasks}))
+          EOF
+
+  validate:
+    needs: discover
+    runs-on: ubuntu-24.04      # pinned so the Docker version never changes under us
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.discover.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Harbor 0.25.x
+        run: |
+          python -m pip install --upgrade pip
+          pip install "harbor==0.25.*"
+          harbor --version
+          docker version --format 'Docker server: {{.Server.Version}}'
+      - name: Lint
+        run: harbor lint tasks/${{ matrix.task }}
+      - name: Nop check (expect reward 0.0)
+        run: |
+          harbor run -p tasks/${{ matrix.task }} -a nop -k 1 -o jobs/nop --no-delete -y
+          REWARD=$(find jobs/nop -path '*verifier*' -name 'reward.txt' -exec cat {} \; | head -1 | tr -d '[:space:]')
+          echo "nop reward = $REWARD"
+          python3 -c "import sys; sys.exit(0 if float('$REWARD') == 0.0 else 1)"
+      - name: Oracle check (expect reward 1.0)
+        run: |
+          harbor run -p tasks/${{ matrix.task }} -a oracle -k 1 -o jobs/oracle --no-delete -y
+          REWARD=$(find jobs/oracle -path '*verifier*' -name 'reward.txt' -exec cat {} \; | head -1 | tr -d '[:space:]')
+          echo "oracle reward = $REWARD"
+          python3 -c "import sys; sys.exit(0 if float('$REWARD') == 1.0 else 1)"
+      - name: Keep Harbor logs as evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-jobs-${{ matrix.task }}
+          path: jobs/
+          if-no-files-found: warn
+
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Clone click at the pinned commit (the pipeline input)
+        run: |
+          git clone --quiet https://github.com/pallets/click.git click
+          git -C click checkout --quiet "$(cat BASE_COMMIT)"
+          pip install --quiet pytest==9.2.0
+      - name: Replay the pipeline offline from the committed answer cache
+        run: |
+          UP=$(python3 -c "import json; print(json.load(open('evidence/SUMMARY.json'))['upstream']['commit'])")
+          KILN_REPLAY=1 python -m kiln run --repo click --upstream-commit "$UP" \
+            --tasks-dir /tmp/replay/tasks --evidence-dir /tmp/replay/evidence
+          diff -r tasks /tmp/replay/tasks && echo "REPLAY IDENTICAL: regenerated tasks match tasks/ byte for byte"
+      - name: Re-run the gates on the committed tasks (no model)
+        run: |
+          UP=$(python3 -c "import json; print(json.load(open('evidence/SUMMARY.json'))['upstream']['commit'])")
+          python -m kiln verify --repo click --upstream-commit "$UP"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: replay-evidence
+          path: |
+            /tmp/replay/evidence
+            evidence/verify.json

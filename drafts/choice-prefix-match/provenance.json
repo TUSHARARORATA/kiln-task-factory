@@ -1,0 +1,19 @@
+{
+  "author": "Claude (Anthropic), written interactively in the Cursor IDE",
+  "date": "2026-12-01",
+  "note": "Pre-written draft. Idea, reference edits and tests were written by an AI coding agent while the Gemini free-tier daily quota was exhausted. Kiln treats it exactly like a model answer: it must pass every gate (nop, oracle, regression, novelty, spec, mutation, repeat runs) before it becomes a task.",
+  "idea": {
+    "slug": "choice-prefix-match",
+    "title": "Accept unambiguous abbreviations for click.Choice values",
+    "area": "types",
+    "symbols": ["click.Choice"],
+    "behaviour": "Choice gets a prefix_match keyword. A value that is an unambiguous prefix of exactly one choice converts to it; ambiguous prefixes fail with an exact message; exact matches always win.",
+    "rules": [
+      "prefix_match must be a bool, TypeError otherwise",
+      "exact match wins over prefix",
+      "ambiguity message lists normalized matches in choice order",
+      "empty value never prefix-matches",
+      "works with case_sensitive, token_normalize_func, ints and enums"
+    ]
+  }
+}

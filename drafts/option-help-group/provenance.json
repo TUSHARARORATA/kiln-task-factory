@@ -1,0 +1,18 @@
+{
+  "author": "Claude (Anthropic), written interactively in the Cursor IDE",
+  "date": "2026-12-01",
+  "note": "Pre-written draft. Idea, reference edits and tests were written by an AI coding agent while the Gemini free-tier daily quota was exhausted. Kiln treats it exactly like a model answer: it must pass every gate (nop, oracle, regression, novelty, spec, mutation, repeat runs) before it becomes a task.",
+  "idea": {
+    "slug": "option-help-group",
+    "title": "Group options into titled help sections with help_group",
+    "area": "core",
+    "symbols": ["click.Option", "Command.format_options"],
+    "behaviour": "Option gets a help_group keyword. Command.format_options renders ungrouped options under Options first, then one titled section per distinct group in order of first appearance.",
+    "rules": [
+      "TypeError for non-str, ValueError for blank strings",
+      "groups ordered by first appearance",
+      "hidden options and empty groups produce no output",
+      "to_info_dict unchanged"
+    ]
+  }
+}

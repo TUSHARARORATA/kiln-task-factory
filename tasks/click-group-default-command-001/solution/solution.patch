@@ -1,0 +1,100 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..cada64f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1683,6 +1683,11 @@ class Group(Command):
+     :param chain: Allow passing more than one subcommand argument. After parsing
+         a command's arguments, if any arguments remain another command will be
+         matched, and so on.
++    :param default_command: The name of a subcommand to run when no
++        subcommand is given, or when the first argument is not the name of a
++        registered command. The default command then receives all remaining
++        arguments. Cannot be combined with ``chain`` or
++        ``invoke_without_command``.
+     :param result_callback: A function to call after the group's and
+         subcommand's callbacks. The value returned by the subcommand is passed.
+         If ``chain`` is enabled, the value will be a list of values returned by
+@@ -1738,10 +1743,23 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        default_command: str | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+ 
++        if default_command is not None:
++            if not isinstance(default_command, str) or not default_command:
++                raise TypeError("default_command must be a non-empty string.")
++
++            if chain:
++                raise TypeError("default_command cannot be combined with chain.")
++
++            if invoke_without_command:
++                raise TypeError(
++                    "default_command cannot be combined with invoke_without_command."
++                )
++
+         if commands is None:
+             commands = {}
+         elif isinstance(commands, abc.Sequence):
+@@ -1751,10 +1769,12 @@ class Group(Command):
+         self.commands = commands
+ 
+         if no_args_is_help is None:
+-            no_args_is_help = not invoke_without_command
++            no_args_is_help = not invoke_without_command and default_command is None
+ 
+         self.no_args_is_help = no_args_is_help
+         self.invoke_without_command = invoke_without_command
++        #: The name of the subcommand used when none is given.
++        self.default_command = default_command
+ 
+         if subcommand_metavar is None:
+             # When the group can run without a subcommand, the leading command
+@@ -1764,7 +1784,7 @@ class Group(Command):
+                     subcommand_metavar = "[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]..."
+                 else:
+                     subcommand_metavar = "COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]..."
+-            elif invoke_without_command:
++            elif invoke_without_command or default_command is not None:
+                 subcommand_metavar = "[COMMAND] [ARGS]..."
+             else:
+                 subcommand_metavar = "COMMAND [ARGS]..."
+@@ -2031,7 +2051,10 @@ class Group(Command):
+                 with ctx:
+                     rv = super().invoke(ctx)
+                     return _process_result([] if self.chain else rv)
+-            ctx.fail(_("Missing command."))
++            if self.default_command is None:
++                ctx.fail(_("Missing command."))
++
++            ctx._protected_args = [self.default_command]
+ 
+         # Fetch args back out
+         args = [*ctx._protected_args, *ctx.args]
+@@ -2099,6 +2122,24 @@ class Group(Command):
+             cmd_name = ctx.token_normalize_func(cmd_name)
+             cmd = self.get_command(ctx, cmd_name)
+ 
++        # Without a matching command, fall back to the default command and
++        # hand it every argument, including the one that did not match.
++        if (
++            cmd is None
++            and self.default_command is not None
++            and not _split_opt(cmd_name)[0]
++        ):
++            default = self.get_command(ctx, self.default_command)
++
++            if default is None:
++                ctx.fail(
++                    _("Default command {name!r} is not registered.").format(
++                        name=self.default_command
++                    )
++                )
++
++            return self.default_command, default, args
++
+         # If we don't find the command we want to show an error message
+         # to the user that it was not provided.  However, there is
+         # something else we should do: if the first argument looks like

@@ -1,0 +1,19 @@
+{
+  "author": "Claude (Anthropic), written interactively in the Cursor IDE",
+  "date": "2026-12-01",
+  "note": "Pre-written draft. Idea, reference edits and tests were written by an AI coding agent while the Gemini free-tier daily quota was exhausted. Kiln treats it exactly like a model answer: it must pass every gate (nop, oracle, regression, novelty, spec, mutation, repeat runs) before it becomes a task.",
+  "idea": {
+    "slug": "int-range-step",
+    "title": "Add a step option to click.IntRange so values must lie on a grid",
+    "area": "types",
+    "symbols": ["click.IntRange"],
+    "behaviour": "IntRange gets a step keyword argument. Accepted values must lie on the grid base + n*step where base is min (or 0), with exact error messages, TypeError validation of step, and no combination with clamp.",
+    "rules": [
+      "step must be a positive int (bool rejected), TypeError otherwise",
+      "step cannot be combined with clamp",
+      "grid is anchored at min, even when min_open",
+      "range error wins over step error",
+      "two exact error messages depending on whether base is 0"
+    ]
+  }
+}

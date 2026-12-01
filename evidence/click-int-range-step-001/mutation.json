@@ -1,0 +1,248 @@
+{
+ "killed": 30,
+ "survived": 0,
+ "invalid_mutants": 0,
+ "score": 1.0,
+ "mutants": [
+  {
+   "file": "src/click/types.py",
+   "line": 770,
+   "kind": "constant",
+   "detail": "False->True",
+   "index": 1632,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 771,
+   "kind": "constant",
+   "detail": "False->True",
+   "index": 1633,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 772,
+   "kind": "constant",
+   "detail": "False->True",
+   "index": 1634,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 775,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 711,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 775,
+   "kind": "compare",
+   "detail": "IsNot->Is (op 0)",
+   "index": 1636,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 776,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 1637,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 776,
+   "kind": "boolop",
+   "detail": "and<->or",
+   "index": 2711,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 776,
+   "kind": "not",
+   "detail": "remove 'not'",
+   "index": 3717,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 776,
+   "kind": "compare",
+   "detail": "LtE->Lt (op 0)",
+   "index": 3718,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 776,
+   "kind": "constant",
+   "detail": "0->1",
+   "index": 4529,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 777,
+   "kind": "delete",
+   "detail": "remove Raise statement",
+   "index": 2712,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 779,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 1638,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 780,
+   "kind": "delete",
+   "detail": "remove Raise statement",
+   "index": 2714,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 785,
+   "kind": "delete",
+   "detail": "remove Assign statement",
+   "index": 713,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 788,
+   "kind": "delete",
+   "detail": "remove Assign statement",
+   "index": 716,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 790,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 717,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 790,
+   "kind": "compare",
+   "detail": "IsNot->Is (op 0)",
+   "index": 1648,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 791,
+   "kind": "compare",
+   "detail": "Is->IsNot (op 0)",
+   "index": 3745,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 791,
+   "kind": "constant",
+   "detail": "0->1",
+   "index": 3746,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 793,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 1650,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 793,
+   "kind": "compare",
+   "detail": "NotEq->Eq (op 0)",
+   "index": 2737,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 793,
+   "kind": "constant",
+   "detail": "0->1",
+   "index": 3750,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 793,
+   "kind": "arith",
+   "detail": "Sub->Add",
+   "index": 4549,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 794,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 2738,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 794,
+   "kind": "compare",
+   "detail": "Eq->NotEq (op 0)",
+   "index": 3751,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 794,
+   "kind": "constant",
+   "detail": "0->1",
+   "index": 4554,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 795,
+   "kind": "delete",
+   "detail": "remove Assign statement",
+   "index": 3752,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 799,
+   "kind": "delete",
+   "detail": "remove Assign statement",
+   "index": 3753,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 803,
+   "kind": "delete",
+   "detail": "remove expression statement",
+   "index": 2739,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 805,
+   "kind": "return",
+   "detail": "return None",
+   "index": 718,
+   "status": "killed"
+  }
+ ]
+}

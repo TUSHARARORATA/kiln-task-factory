@@ -1,0 +1,72 @@
+{
+ "upstream": {
+  "commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+ },
+ "results": [
+  {
+   "task": "click-choice-prefix-match-001",
+   "nop": 0.0,
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mutation": 1.0,
+   "mutants": "18/18",
+   "novelty": "0/15 feature tests pass on upstream",
+   "problems": []
+  },
+  {
+   "task": "click-group-default-command-001",
+   "nop": 0.0,
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mutation": 0.967,
+   "mutants": "29/30",
+   "novelty": "0/18 feature tests pass on upstream",
+   "problems": []
+  },
+  {
+   "task": "click-int-range-step-001",
+   "nop": 0.0,
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mutation": 1.0,
+   "mutants": "30/30",
+   "novelty": "0/12 feature tests pass on upstream",
+   "problems": []
+  },
+  {
+   "task": "click-option-help-group-001",
+   "nop": 0.0,
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mutation": 1.0,
+   "mutants": "15/15",
+   "novelty": "0/12 feature tests pass on upstream",
+   "problems": []
+  },
+  {
+   "task": "click-prompt-max-attempts-001",
+   "nop": 0.0,
+   "oracle": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mutation": 1.0,
+   "mutants": "19/19",
+   "novelty": "0/14 feature tests pass on upstream",
+   "problems": []
+  }
+ ]
+}

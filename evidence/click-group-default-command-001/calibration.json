@@ -1,0 +1,50 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "attempts": [
+  {
+   "attempt": 1,
+   "reward": 1.0,
+   "feature_tests_passed": 18,
+   "error": "",
+   "files_read": [
+    "core.py",
+    "decorators.py",
+    "exceptions.py"
+   ],
+   "regressions": 0,
+   "edits_applied": true,
+   "same_as_reference": false,
+   "patch_added_lines": 44
+  },
+  {
+   "attempt": 2,
+   "reward": 0.2222222222222222,
+   "feature_tests_passed": 4,
+   "error": "",
+   "files_read": [
+    "core.py"
+   ],
+   "edits_applied": true,
+   "regressions": 0,
+   "same_as_reference": false,
+   "patch_added_lines": 2
+  },
+  {
+   "attempt": 3,
+   "reward": 1.0,
+   "feature_tests_passed": 18,
+   "error": "",
+   "files_read": [
+    "core.py"
+   ],
+   "edits_applied": true,
+   "regressions": 0,
+   "same_as_reference": false,
+   "patch_added_lines": 30
+  }
+ ],
+ "solve_rate": "2/3",
+ "solved": 2,
+ "alternate_solutions_passing": 2,
+ "difficulty": "medium"
+}

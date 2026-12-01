@@ -1,0 +1,168 @@
+{
+ "killed": 19,
+ "survived": 0,
+ "invalid_mutants": 1,
+ "score": 1.0,
+ "mutants": [
+  {
+   "file": "src/click/termui.py",
+   "line": 242,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 132,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 242,
+   "kind": "boolop",
+   "detail": "and<->or",
+   "index": 429,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 242,
+   "kind": "compare",
+   "detail": "IsNot->Is (op 0)",
+   "index": 913,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 243,
+   "kind": "boolop",
+   "detail": "and<->or",
+   "index": 914,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 244,
+   "kind": "not",
+   "detail": "remove 'not'",
+   "index": 1429,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 245,
+   "kind": "compare",
+   "detail": "LtE->Lt (op 0)",
+   "index": 1430,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 245,
+   "kind": "constant",
+   "detail": "0->1",
+   "index": 2013,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 247,
+   "kind": "delete",
+   "detail": "remove Raise statement",
+   "index": 430,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 249,
+   "kind": "delete",
+   "detail": "remove Assign statement",
+   "index": 133,
+   "status": "invalid"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 249,
+   "kind": "constant",
+   "detail": "0->1",
+   "index": 432,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 253,
+   "kind": "delete",
+   "detail": "remove AugAssign statement",
+   "index": 435,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 253,
+   "kind": "constant",
+   "detail": "1->2",
+   "index": 919,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 255,
+   "kind": "if",
+   "detail": "negate condition",
+   "index": 436,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 255,
+   "kind": "boolop",
+   "detail": "and<->or",
+   "index": 920,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 255,
+   "kind": "compare",
+   "detail": "IsNot->Is (op 0)",
+   "index": 1435,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 255,
+   "kind": "compare",
+   "detail": "GtE->Gt (op 0)",
+   "index": 1436,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 256,
+   "kind": "delete",
+   "detail": "remove Raise statement",
+   "index": 921,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 298,
+   "kind": "delete",
+   "detail": "remove expression statement",
+   "index": 949,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 304,
+   "kind": "delete",
+   "detail": "remove expression statement",
+   "index": 1479,
+   "status": "killed"
+  },
+  {
+   "file": "src/click/termui.py",
+   "line": 316,
+   "kind": "delete",
+   "detail": "remove expression statement",
+   "index": 456,
+   "status": "killed"
+  }
+ ]
+}

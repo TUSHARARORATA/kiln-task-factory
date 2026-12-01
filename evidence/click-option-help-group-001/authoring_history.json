@@ -1,0 +1,13 @@
+[
+ {
+  "mode": "draft",
+  "round": 0,
+  "failed_gate": null,
+  "feedback": "all gates passed",
+  "provenance": {
+   "author": "Claude (Anthropic), written interactively in the Cursor IDE",
+   "date": "2026-12-01",
+   "note": "Pre-written draft. Idea, reference edits and tests were written by an AI coding agent while the Gemini free-tier daily quota was exhausted. Kiln treats it exactly like a model answer: it must pass every gate (nop, oracle, regression, novelty, spec, mutation, repeat runs) before it becomes a task."
+  }
+ }
+]

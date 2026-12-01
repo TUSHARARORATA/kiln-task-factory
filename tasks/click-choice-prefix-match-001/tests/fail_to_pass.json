@@ -1,0 +1,17 @@
+[
+ "tests/test_kiln_choice_prefix_match.py::test_ambiguous_prefix_lists_the_matches_in_choice_order",
+ "tests/test_kiln_choice_prefix_match.py::test_case_insensitive_prefix_matching",
+ "tests/test_kiln_choice_prefix_match.py::test_case_sensitive_prefix_matching_respects_case",
+ "tests/test_kiln_choice_prefix_match.py::test_command_line_accepts_abbreviation_and_reports_ambiguity",
+ "tests/test_kiln_choice_prefix_match.py::test_empty_value_never_matches_by_prefix",
+ "tests/test_kiln_choice_prefix_match.py::test_enum_choices_return_the_member",
+ "tests/test_kiln_choice_prefix_match.py::test_exact_match_beats_longer_choices_with_the_same_prefix",
+ "tests/test_kiln_choice_prefix_match.py::test_info_dict_and_repr_do_not_change",
+ "tests/test_kiln_choice_prefix_match.py::test_integer_choices_are_matched_through_their_strings",
+ "tests/test_kiln_choice_prefix_match.py::test_no_match_keeps_the_invalid_choice_message",
+ "tests/test_kiln_choice_prefix_match.py::test_non_bool_prefix_match_raises_type_error",
+ "tests/test_kiln_choice_prefix_match.py::test_prefix_longer_than_the_choice_does_not_match",
+ "tests/test_kiln_choice_prefix_match.py::test_prefix_match_attribute_defaults_to_false_and_is_stored",
+ "tests/test_kiln_choice_prefix_match.py::test_token_normalize_func_applies_to_value_and_choices",
+ "tests/test_kiln_choice_prefix_match.py::test_unique_prefix_returns_the_full_choice"
+]
