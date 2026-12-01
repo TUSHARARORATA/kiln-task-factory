@@ -8,3 +8,4 @@ jobs/
 *.key
 demo/out/
 demo/*.mp4
+demo/work/

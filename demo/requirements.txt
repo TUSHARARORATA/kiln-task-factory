@@ -1,0 +1,8 @@
+# for demo/capture.py, tts.py, build_video.py (the pipeline itself needs none of these)
+kokoro==0.9.4
+misaki==0.9.4
+soundfile
+numpy
+pillow
+playwright==1.65.2
+# also: ffmpeg on PATH, and `python -m playwright install chromium`

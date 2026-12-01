@@ -1,11 +1,12 @@
-"""Builds the walkthrough video and the solution deck from REAL project data.
+"""Builds the solution deck (PDF) from REAL project data. (The main demo video is built by demo/build_video.py;
+the slide-video option below is the older, simpler version and is no longer the submitted video.)
 
 Everything shown on the slides comes from files in this repo:
   evidence/SUMMARY.json            per-task numbers (tests, mutation, student solve rate, difficulty)
   evidence/pipeline-run.log        the real log of the pipeline run
   evidence/harbor/<task>/*.txt     rewards of the official Harbor nop / oracle runs (from GitHub Actions)
 
-usage:  python demo/build.py [video] [deck]        (default: both)
+usage:  python demo/deck.py [deck] [slidevideo]     (default: deck only)
 needs:  Google Chrome (headless screenshots / PDF), ffmpeg, macOS `say`.
 """
 import html
@@ -227,7 +228,7 @@ def build_video() -> None:
         print(f"slide {i} ({sl['name']}): {dur:.1f}s")
     cat = OUT / "all.txt"
     cat.write_text("".join(f"file '{c}'\n" for c in clips))
-    final = ROOT / "demo" / "kiln-walkthrough.mp4"
+    final = ROOT / "demo" / "out" / "slides-video.mp4"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(cat), "-c", "copy", str(final)], check=True)
     print("video:", final, f"{audio_seconds(final):.0f}s", f"{final.stat().st_size / 1e6:.1f} MB")
 
@@ -252,8 +253,8 @@ def build_deck() -> None:
 
 
 if __name__ == "__main__":
-    what = set(sys.argv[1:]) or {"video", "deck"}
+    what = set(sys.argv[1:]) or {"deck"}
     if "deck" in what:
         build_deck()
-    if "video" in what:
+    if "slidevideo" in what:
         build_video()
