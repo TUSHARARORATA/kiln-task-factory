@@ -1,8 +1,9 @@
 # Builds click starting at the pinned base commit (see BASE_COMMIT and task.toml).
 FROM python:3.12-slim
 
+# "less" is needed by click's own pager tests (tests/test_utils/test_echo_via_pager.py).
 RUN apt-get update \
- && apt-get install -y --no-install-recommends git ca-certificates \
+ && apt-get install -y --no-install-recommends git ca-certificates less \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

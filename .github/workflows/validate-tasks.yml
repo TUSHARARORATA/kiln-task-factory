@@ -87,6 +87,7 @@ jobs:
         run: |
           UP=$(python3 -c "import json; print(json.load(open('evidence/SUMMARY.json'))['upstream']['commit'])")
           KILN_REPLAY=1 python -m kiln run --repo click --upstream-commit "$UP" \
+            --drafts-dir drafts --count 5 --no-harden \
             --tasks-dir /tmp/replay/tasks --evidence-dir /tmp/replay/evidence
           diff -r tasks /tmp/replay/tasks && echo "REPLAY IDENTICAL: regenerated tasks match tasks/ byte for byte"
       - name: Re-run the gates on the committed tasks (no model)
