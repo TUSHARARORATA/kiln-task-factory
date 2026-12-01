@@ -11,6 +11,60 @@ base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (also in `BASE_COMMIT`).
 
 **Demo video:** real recordings (a terminal running the nop / oracle / regression checks on a task, the CI replay log, the live GitHub repo and Actions page) plus animated scenes drawn from the evidence files, with an offline Kokoro voice-over and synthesised music. Rebuild it with `python demo/capture.py`, `python demo/tts.py`, `python demo/build_video.py` (needs the packages in `demo/requirements.txt`, ffmpeg and Playwright Chromium).
 
+## Try it in 10 minutes
+
+You need `git`, Python 3.12 and an internet connection. You do **not** need a Gemini API key for the first
+three steps. Docker is only needed for the optional last step. The commands below are for macOS and Linux
+(on Windows, use WSL).
+
+**1. Download Kiln and click at the exact commit Kiln was built on.** `git clone` copies a repo to your
+computer. Kiln builds its tasks from one exact version of click, so we check out that commit (`BASE_COMMIT`):
+
+```bash
+git clone https://github.com/TUSHARARORATA/kiln-task-factory.git
+cd kiln-task-factory
+git clone https://github.com/pallets/click.git work/click
+git -C work/click checkout "$(cat BASE_COMMIT)"
+```
+
+**2. Create a private Python environment and install the tools.** A virtual environment (`.venv`) keeps
+these packages separate from the rest of your computer. `pip install -e` installs click in "editable" mode,
+so Kiln can import it from `work/click`:
+
+```bash
+python3.12 -m venv .venv && . .venv/bin/activate
+pip install -e work/click pytest==9.2.0 "harbor==0.25.*"
+```
+
+**3. Replay the whole pipeline offline (about 3 minutes).** Every model answer that Kiln used is saved in
+`cache/`. `KILN_REPLAY=1` tells Kiln to read those saved answers instead of calling Gemini. Kiln then
+rebuilds the five tasks into `/tmp/tasks`, and `diff -r` compares them with the committed `tasks/` folder:
+
+```bash
+KILN_REPLAY=1 python -m kiln run --repo work/click --drafts-dir drafts --count 5 --no-harden \
+    --tasks-dir /tmp/tasks --evidence-dir /tmp/evidence && diff -r tasks /tmp/tasks
+```
+
+**4. Re-check the shipped tasks (about 1 minute, no model).** `kiln verify` runs the gates again on the
+committed tasks: the no-op run, the oracle run, the mutation test and the novelty check. The
+`--upstream-commit` option pins the newer click version used for the novelty check:
+
+```bash
+python -m kiln verify --repo work/click --upstream-commit "$(python -c "import json;print(json.load(open('evidence/SUMMARY.json'))['upstream']['commit'])")"
+```
+
+**5. Optional: run the official Harbor checks (needs Docker running).** A no-op run should score `0.0`, and
+the reference solution should score `1.0`:
+
+```bash
+harbor run -p tasks/click-int-range-step-001 -a nop    -k 1 -o jobs/nop    --no-delete -y
+harbor run -p tasks/click-int-range-step-001 -a oracle -k 1 -o jobs/oracle --no-delete -y
+```
+
+**Known difference on macOS.** The official evidence was generated on Linux (GitHub Actions). Linux finds one
+more existing click test that always passes, so on a Mac step 3 can report a changed line in
+`tasks/*/tests/pass_to_pass.json`. That is expected. The Linux CI run is the reference.
+
 ## The five tasks (`tasks/`)
 
 | Task | Feature | Feature / guard tests | Mutants killed | Student (Gemini lite) solve rate | Difficulty |
