@@ -113,6 +113,12 @@ def run(
     log("[kiln] running click's own test suite twice to find tests that always pass at the base commit ...")
     base_pass = gates.base_suite(base_dir)
     log(f"[kiln] {len(base_pass)} stable existing tests (regression set)")
+    if len(base_pass) < 100:
+        raise SystemExit(
+            f"[kiln] ERROR: only {len(base_pass)} existing tests pass at the base commit, so the regression gate "
+            "would be meaningless. The repository's own suite must run first. For click this usually means the "
+            "package is not installed (one test reads its installed version): run `pip install -e <repo> pytest`."
+        )
 
     accepted: list[dict] = []
     rejected: list[dict] = []

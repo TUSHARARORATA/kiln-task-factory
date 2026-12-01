@@ -82,7 +82,7 @@ jobs:
         run: |
           git clone --quiet https://github.com/pallets/click.git click
           git -C click checkout --quiet "$(cat BASE_COMMIT)"
-          pip install --quiet pytest==9.2.0
+          pip install --quiet -e click pytest==9.2.0   # click must be installed: one of its tests reads the installed version
       - name: Replay the pipeline offline from the committed answer cache
         run: |
           UP=$(python3 -c "import json; print(json.load(open('evidence/SUMMARY.json'))['upstream']['commit'])")
