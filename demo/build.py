@@ -28,7 +28,7 @@ short = lambda n: n.replace("click-", "").replace("-001", "")  # noqa: E731
 
 def harbor_reward(task: str, mode: str) -> str:
     p = ROOT / "evidence" / "harbor" / task / f"{mode}-reward.txt"
-    return p.read_text().strip() if p.exists() else "?"
+    return f"{float(p.read_text().strip()):.1f}" if p.exists() else "?"
 
 
 CSS = """
@@ -77,14 +77,17 @@ def log_frames() -> list[list[str]]:
     raw = (ROOT / "evidence" / "pipeline-run.log").read_text().splitlines()
     keep = [ln for ln in raw if ln.startswith(("[kiln]", "      mutation", "      repeat", "      all gates",
                                                   "      student attempt"))]
-    keep = [ln[:150] for ln in keep if "SHIPPED" in ln or "student attempt" in ln or "checking pre-written" in ln
+    short_src = lambda ln: (ln.replace("(Claude (Anthropic), written interactively in the Cursor IDE)", "(Claude draft)")  # noqa: E731
+                            .replace("source=Claude (Anthropic), written interactively in the Cursor IDE (2026-12-01)",
+                                     "source=Claude draft"))
+    keep = [short_src(ln)[:150] for ln in keep if "SHIPPED" in ln or "student attempt" in ln or "checking pre-written" in ln
             or "regression set" in ln or "novelty reference" in ln or "mutation testing" in ln
             or "repeat runs" in ln or "all gates passed" in ln][:60]
     keep = [re.sub(r", verified by Kiln gates", "", ln) for ln in keep]
     # show at most ~26 lines at a time (scrolling window)
     frames = []
     for end in (10, 22, 34, 46, len(keep)):
-        window = keep[:end][-27:]
+        window = keep[:end][-21:]
         frames.append(window)
     return frames
 
@@ -141,9 +144,10 @@ def slides() -> list[dict]:
                 "The spec gate checks that the instruction names every new identifier and does not leak the patch. "
                 "Mutation testing plants bugs in the solution and requires the tests to catch at least sixty percent. "
                 "And three repeat runs must give identical results."),
-        dict(name="log", frames=[page(term(f), "real run log") for f in log_frames()],
+        dict(name="log", frames=[page(term(f)) for f in log_frames()],
              say="Here is the real run log. Kiln checks each draft, runs mutation testing and the repeat runs, "
                  "then asks the student model, Gemini three point five flash lite, to attempt the task three times. "
+                 "Some attempts pass every feature test, others only a few, and that spread is exactly what we want to measure. "
                  "The solve rate is stored in the task file."),
         dict(name="harbor", frames=[page(
             "<h2>Official Harbor checks, clean GitHub runner</h2>"
