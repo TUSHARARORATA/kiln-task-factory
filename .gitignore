@@ -6,6 +6,5 @@ jobs/
 .env
 .env.*
 *.key
-demo/out/
-demo/*.mp4
-demo/work/
+# Video tools kept private
+demo/
