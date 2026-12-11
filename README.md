@@ -9,8 +9,6 @@ base commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (also in `BASE_COMMIT`).
 
 **Links:** [3.5-minute demo video + solution deck (release v1.0)](https://github.com/TUSHARARORATA/kiln-task-factory/releases/tag/v1.0) · [technical explanation](docs/TECHNICAL.md) · CI: `validate-tasks` workflow (Harbor nop/oracle for all five tasks, offline replay) is green.
 
-**Demo video:** real recordings (a terminal running the nop / oracle / regression checks on a task, the CI replay log, the live GitHub repo and Actions page) plus animated scenes drawn from the evidence files, with an offline Kokoro voice-over and synthesised music. Rebuild it with `python demo/capture.py`, `python demo/tts.py`, `python demo/build_video.py` (needs the packages in `demo/requirements.txt`, ffmpeg and Playwright Chromium).
-
 ## Try it in 10 minutes
 
 You need `git`, Python 3.12 and an internet connection. You do **not** need a Gemini API key for the first
